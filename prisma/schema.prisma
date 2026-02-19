@@ -1,0 +1,53 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+// Run seed: npm run db:seed
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Job {
+  id              String   @id @default(uuid())
+  title           String
+  company         String
+  applyUrl        String   @map("apply_url")
+  description     String
+  location        String?
+  locationType    String?  @map("location_type")
+  experienceMin   Int?     @map("experience_min")
+  experienceMax   Int?     @map("experience_max")
+  employmentType  String?  @map("employment_type")
+  salaryMin       Decimal? @map("salary_min") @db.Decimal(12, 2)
+  salaryMax       Decimal? @map("salary_max") @db.Decimal(12, 2)
+  salaryCurrency  String?  @map("salary_currency")
+  salaryDisplay   String?  @map("salary_display")
+  showSalary      Boolean  @default(true) @map("show_salary")
+  profile         String?
+  industry        String?
+  skills         String[] @default([])
+  education       String?
+  benefits        String?
+  companyLogo     String?  @map("company_logo")
+  featureImage    String?  @map("feature_image")
+  companyWebsite  String?  @map("company_website")
+  tags           String[] @default([])
+  slug           String?  @unique
+  sourceUrl       String?  @map("source_url")
+  status         String   @default("active")
+  postedAt        DateTime @default(now()) @map("posted_at")
+  validThrough    DateTime? @map("valid_through")
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  @@index([status])
+  @@index([location])
+  @@index([locationType])
+  @@index([employmentType])
+  @@index([profile])
+  @@index([postedAt(sort: Desc)])
+  @@index([status, postedAt(sort: Desc)])
+  @@map("jobs")
+}
