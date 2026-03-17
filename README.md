@@ -56,3 +56,7 @@ Open [http://localhost:3000](http://localhost:3000).
 ## Project Plan
 
 See [JOB-BOARD-PROJECT-PLAN.md](./JOB-BOARD-PROJECT-PLAN.md) for the full roadmap.
+
+## Manual steps (deploy, AdSense, env)
+
+See **[MANUAL-STEPS.md](./MANUAL-STEPS.md)** for everything you need to do yourself: env vars, database, deploy to Vercel, AdSense, contact email, and optional custom domain.

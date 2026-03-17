@@ -5,9 +5,79 @@
 :root {
   --background: #fafafa;
   --foreground: #1f2937;
+  /* Soft gradient stops — work with our green accent */
+  --gradient-mint: #f0fdf4;
+  --gradient-sage: #ecfdf5;
+  --gradient-blush: #fdf4f3;
+  --gradient-sky: #f0f9ff;
+  --gradient-cream: #fffbeb;
 }
 
 body {
   background-color: var(--background);
   color: var(--foreground);
+}
+
+@layer base {
+  * {
+    @apply border-gray-200;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-accent ring-offset-2;
+  }
+  ::selection {
+    @apply bg-accent/20 text-gray-900;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Safe area insets for notched devices and home indicator */
+@supports (padding: env(safe-area-inset-bottom)) {
+  .pb-safe {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+}
+
+/* Prevent horizontal overflow on small screens */
+body {
+  overflow-x: hidden;
+}
+
+/* Soft gradient backgrounds — modern, calm, copy-paste ready */
+.bg-gradient-soft {
+  background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 40%, #f8fafc 100%);
+}
+
+.bg-gradient-hero {
+  background: linear-gradient(160deg, #ecfdf5 0%, #f0fdf4 25%, #fdf4f3 60%, #fefce8 100%);
+}
+
+.bg-gradient-page {
+  background: linear-gradient(180deg, #f8fafc 0%, #f0fdf4 15%, #fafafa 50%, #f0fdf4 100%);
+}
+
+.bg-gradient-card-soft {
+  background: linear-gradient(145deg, #ffffff 0%, #f8fdf9 100%);
+}
+
+/* Subtle grid overlay like the reference — optional */
+.bg-grid-soft {
+  background-image:
+    linear-gradient(to right, rgb(0 0 0 / 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(0 0 0 / 0.03) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.bg-grid-dots {
+  background-image: radial-gradient(rgb(0 0 0 / 0.06) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Blend so gradient shows through */
+.bg-grid-soft + *,
+.bg-grid-dots + * {
+  isolation: isolate;
 }

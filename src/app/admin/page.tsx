@@ -1,38 +1,29 @@
 import Link from "next/link";
+import { prisma } from "@/lib/prisma";
+import { AdminJobList } from "./AdminJobList";
 
-export default function AdminPage() {
+export const dynamic = "force-dynamic";
+
+export default async function AdminPage() {
+  const jobs = await prisma.job.findMany({
+    orderBy: { postedAt: "desc" },
+    select: { id: true, title: true, company: true, status: true, slug: true },
+  });
+
   return (
     <div className="min-h-screen">
-      <header className="border-b bg-white">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
-          <Link href="/" className="text-xl font-bold text-accent">
-            SakuraStack
+      <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+        <div className="mb-8 flex items-center justify-between">
+          <h1 className="text-2xl font-bold text-gray-900 sm:text-3xl">Admin Panel</h1>
+          <Link
+            href="/admin/new"
+            className="rounded-xl bg-accent px-5 py-2.5 font-medium text-white shadow-lg shadow-accent/20 transition hover:bg-accent-hover"
+          >
+            Add job
           </Link>
-          <nav className="flex items-center gap-6">
-            <Link href="/jobs" className="text-gray-600 hover:text-gray-900">
-              Jobs
-            </Link>
-            <Link href="/admin" className="font-medium text-accent">
-              Admin
-            </Link>
-          </nav>
         </div>
-      </header>
 
-      <main className="mx-auto max-w-6xl px-4 py-10">
-        <h1 className="mb-8 text-3xl font-bold text-gray-900">
-          Admin Panel
-        </h1>
-        <div className="rounded-lg border bg-white p-8">
-          <p className="text-gray-600">
-            Auth coming soon. For now, add jobs via Prisma Studio or seed script.
-          </p>
-          <p className="mt-4">
-            <code className="rounded bg-gray-100 px-2 py-1 text-sm">
-              npm run db:studio
-            </code>
-          </p>
-        </div>
+        <AdminJobList jobs={jobs} />
       </main>
     </div>
   );

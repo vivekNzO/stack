@@ -49,5 +49,19 @@ model Job {
   @@index([profile])
   @@index([postedAt(sort: Desc)])
   @@index([status, postedAt(sort: Desc)])
+  savedBy SavedJob[]
   @@map("jobs")
+}
+
+model SavedJob {
+  id        String   @id @default(uuid())
+  userId    String   @map("user_id")
+  jobId     String   @map("job_id")
+  createdAt DateTime @default(now()) @map("created_at")
+  job       Job      @relation(fields: [jobId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, jobId])
+  @@index([userId])
+  @@index([jobId])
+  @@map("saved_jobs")
 }
